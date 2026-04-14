@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quebrada Fashion</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0a0a0a;
+  color:white;
+}
+
+/* TOPBAR */
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 20px;
+  background:#111;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:bold;
+  color:#00ff88;
+}
+
+.cart{
+  cursor:pointer;
+}
+
+/* MENU */
+.menu-btn{
+  font-size:28px;
+  cursor:pointer;
+}
+
+.sidebar{
+  position:fixed;
+  top:0;
+  left:-300px;
+  width:300px;
+  height:100%;
+  background:#111;
+  padding:20px;
+  transition:0.3s;
+  overflow-y:auto;
+  z-index:999;
+}
+
+.sidebar.active{left:0;}
+
+.sidebar a{
+  display:block;
+  color:white;
+  text-decoration:none;
+  padding:10px;
+  border-bottom:1px solid #222;
+}
+
+.sidebar a:hover{
+  color:#00ff88;
+}
+
+/* PAGES */
+.page{display:none;}
+.page.active{display:block;}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:50px 20px;
+  background:linear-gradient(90deg,#000,#111);
+}
+
+.hero h1{
+  font-size:48px;
+  margin:0;
+}
+
+.hero p{color:#aaa;}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+  padding:20px;
+}
+
+/* CARD */
+.card{
+  background:#111;
+  border-radius:12px;
+  overflow:hidden;
+  transition:0.3s;
+}
+
+.card:hover{transform:scale(1.05);}
+
+.card img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:10px;
+  text-align:center;
+}
+
+.price{
+  color:#00ff88;
+  font-weight:bold;
+}
+
+/* BUTTON */
+button{
+  background:white;
+  border:none;
+  padding:8px;
+  width:90%;
+  margin:10px auto;
+  display:block;
+  cursor:pointer;
+  font-weight:bold;
+  border-radius:8px;
+}
+
+/* CART */
+.cart-box{
+  position:fixed;
+  right:0;
+  top:0;
+  width:280px;
+  height:100%;
+  background:#111;
+  padding:20px;
+  display:none;
+  overflow:auto;
+  z-index:1000;
+}
+
+.cart-box.active{
+  display:block;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  <div class="logo">QUEBRADA FASHION</div>
+  <div class="cart" onclick="toggleCart()">🛒 (<span id="count">0</span>)</div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="menu">
+<h3>Categorias</h3>
+<a href="#" onclick="show('home')">Início</a>
+<a href="#" onclick="show('camisetas')">Camisetas</a>
+<a href="#">Tênis</a>
+<a href="#">Bonés</a>
+<a href="#">Calças</a>
+<a href="#">Shorts</a>
+</div>
+
+<!-- HOME -->
+<div class="page active" id="home">
+
+<div class="hero">
+<h1>Moda Jovem Premium 🔥</h1>
+<p>Estilo brabo direto da Quebrada</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1520975916090-3105956dac38">
+<div class="card-content">
+<h3>Cropped Preto</h3>
+<p class="price">R$35,00</p>
+<button onclick="add('Cropped Preto')">COMPRAR</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf">
+<div class="card-content">
+<h3>Cropped Rosa</h3>
+<p class="price">R$10,00</p>
+<button onclick="add('Cropped Rosa')">COMPRAR</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- CAMISETAS -->
+<div class="page" id="camisetas">
+
+<div class="hero">
+<h1>Camisetas</h1>
+<p>Categoria premium</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1520975916090-3105956dac38">
+<div class="card-content">
+<h3>Camiseta Nike Preta</h3>
+<p class="price">R$50,00</p>
+<button onclick="add('Camiseta Nike Preta')">COMPRAR</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600180758890-6b94519a8ba6">
+<div class="card-content">
+<h3>Camiseta Dry Fit</h3>
+<p class="price">R$85,00</p>
+<button onclick="add('Camiseta Dry Fit')">COMPRAR</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- CART -->
+<div class="cart-box" id="cart">
+<h3>Carrinho</h3>
+<ul id="list"></ul>
+</div>
+
+<script>
+let count = 0;
+
+function toggleMenu(){
+document.getElementById("menu").classList.toggle("active");
+}
+
+function show(page){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(page).classList.add("active");
+}
+
+function toggleCart(){
+document.getElementById("cart").classList.toggle("active");
+}
+
+function add(item){
+count++;
+document.getElementById("count").innerText = count;
+
+let li = document.createElement("li");
+li.innerText = item;
+document.getElementById("list").appendChild(li);
+}
+</script>
+
+</body>
+</html>
